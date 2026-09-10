@@ -14,9 +14,9 @@
 <style>
 /* --- 日式清新配色系統 (Japanese Fresh Color Palette) --- */
 :root {
-  --bg-main: #fdfbf7;         /* 暖和紙色 */
-  --bg-card: #ffffff;         /* 純白卡片 */
-  --bg-sub: #f5f2eb;          /* 淺木質色 */
+  --bg-main: #fdfbf7;        /* 暖和紙色 */
+  --bg-card: #ffffff;        /* 純白卡片 */
+  --bg-sub: #f5f2eb;         /* 淺木質色 */
   --border-color: #eae5dc;    /* 細緻邊框色 */
   --text-main: #363331;       /* 深木炭灰色（比純黑更溫和） */
   --text-sub: #78726d;        /* 亞麻灰 */
@@ -279,6 +279,7 @@ header p {
   transition: all 0.3s ease;
   cursor: pointer;
   white-space: nowrap;
+  border: none;
 }
 
 .btn-green {
@@ -302,6 +303,14 @@ header p {
 .btn-outline:hover {
   background-color: var(--accent-green-light);
   transform: translateY(-2px);
+}
+
+/* --- 新增：按鈕置中專用容器 --- */
+.text-center-btn {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  margin-bottom: 20px;
 }
 
 /* --- 頁尾 Footer --- */
@@ -331,6 +340,78 @@ footer p {
   margin-top: 20px;
   font-size: 0.75rem;
   color: var(--text-light);
+}
+
+/* =========================================
+   新增：彈出圖片視窗 (Modal) 的樣式
+   ========================================= */
+.modal-overlay {
+  display: none; 
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+}
+
+.modal-content {
+  position: relative;
+  background-color: var(--bg-card);
+  padding: 16px;
+  border-radius: var(--radius-card);
+  max-width: 90%;
+  max-height: 90vh;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  transform: translateY(-20px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.show .modal-content {
+  transform: translateY(0);
+}
+
+.modal-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* 右上角關閉按鈕 */
+.close-btn {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 36px;
+  height: 36px;
+  background-color: var(--accent-warm);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease;
+  z-index: 10;
+}
+
+.close-btn:hover {
+  background-color: #c98266;
 }
 
 /* --- RWD 響應式調整 --- */
@@ -409,9 +490,17 @@ footer p {
       <div class="card-title">「磨課師」線上課程</div>
     </div>
 
-    <p style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6;">
+    <!-- 文字段落 -->
+    <p style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 12px; line-height: 1.8;">
       請由 <a href="https://pts.ntpc.edu.tw" target="_blank" style="color: var(--accent-green); text-decoration: underline; text-underline-offset: 3px; font-weight: 500;">新北市親師生平台</a> ／ 教育部專區 ／ 磨課師平台 登入，再按下方連結即可報名上課。
     </p>
+
+    <!-- 💡 修改這裡：將按鈕移出來並包在置中容器中 -->
+    <div class="text-center-btn">
+      <button id="openImgBtn" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem;">
+        <i class="fa-regular fa-image"></i> 操作說明圖片
+      </button>
+    </div>
 
     <div class="course-list">
       <a href="https://moocs.moe.edu.tw/moocs/#/course/detail/10003230" target="_blank" class="course-item">
@@ -499,6 +588,15 @@ footer p {
 
 </div>
 
+<!-- 彈出圖片視窗 (Modal) HTML 結構 -->
+<div id="imageModal" class="modal-overlay">
+  <div class="modal-content">
+    <!-- 右上角關閉按鈕 -->
+    <div class="close-btn" id="closeImgBtn"><i class="fa-solid fa-xmark"></i></div>
+    <img src="login-guide.png" alt="登入操作說明圖片">
+  </div>
+</div>
+
 <script>
 // 頁面動態滾動淡入 (Smooth Scroll Fade-in)
 document.addEventListener("DOMContentLoaded", () => {
@@ -521,6 +619,36 @@ document.addEventListener("DOMContentLoaded", () => {
   cards.forEach(card => {
     observer.observe(card);
   });
+
+  // 彈出圖片視窗 (Modal) 的控制邏輯
+  const openBtn = document.getElementById('openImgBtn');
+  const closeBtn = document.getElementById('closeImgBtn');
+  const modalOverlay = document.getElementById('imageModal');
+
+  // 開啟視窗
+  openBtn.addEventListener('click', () => {
+    modalOverlay.style.display = 'flex';
+    setTimeout(() => {
+      modalOverlay.classList.add('show');
+    }, 10);
+  });
+
+  // 關閉視窗 (點擊關閉按鈕)
+  closeBtn.addEventListener('click', closeModal);
+
+  // 關閉視窗 (點擊視窗外的黑色半透明背景)
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+      closeModal();
+    }
+  });
+
+  function closeModal() {
+    modalOverlay.classList.remove('show');
+    setTimeout(() => {
+      modalOverlay.style.display = 'none';
+    }, 300);
+  }
 });
 </script>
 </body>
