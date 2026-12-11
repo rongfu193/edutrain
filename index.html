@@ -194,11 +194,24 @@ header p {
   border: 1px solid transparent;
 }
 
-.course-item:hover {
+.course-item:not(.course-item-disabled):hover {
   background: var(--bg-card);
   border-color: var(--accent-green);
   transform: translateX(4px);
   box-shadow: 0 4px 15px rgba(124, 141, 124, 0.08);
+}
+
+.course-item-disabled {
+  cursor: default;
+  color: var(--text-sub);
+  border: 1px dashed var(--border-color);
+}
+
+.course-status-tag {
+  font-size: 0.85rem;
+  color: var(--accent-warm);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .course-left {
@@ -219,6 +232,7 @@ header p {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border-color);
+  flex-shrink: 0;
 }
 
 .course-name {
@@ -232,7 +246,7 @@ header p {
   transition: all 0.3s ease;
 }
 
-.course-item:hover .course-arrow {
+.course-item:not(.course-item-disabled):hover .course-arrow {
   color: var(--accent-green);
   transform: translateX(3px);
 }
@@ -454,7 +468,6 @@ footer p {
   <nav class="nav-pills">
     <a href="#ai-plan" class="nav-pill">AI 人才方舟</a>
     <a href="#moocs-courses" class="nav-pill">磨課師線上課程</a>
-    <a href="#estudy-courses" class="nav-pill">新北數位影音網</a>
   </nav>
 
   <!-- 區塊一：AI人才方舟計畫 -->
@@ -534,46 +547,24 @@ footer p {
         </div>
         <i class="fa-solid fa-chevron-right course-arrow"></i>
       </a>
+
+      <div class="course-item course-item-disabled" aria-disabled="true">
+        <div class="course-left">
+          <span class="course-badge">5</span>
+          <span class="course-name">[新北必修] 邁向 2030 的未來教室：新北智慧學習發展（待上架）</span>
+        </div>
+        <span class="course-status-tag">待上架</span>
+      </div>
     </div>
 
     <div class="info-box">
       <div class="info-text">
         <strong><i class="fa-regular fa-pen-to-square" style="margin-right: 6px;"></i>時數登錄表單</strong><br>
-        完成以上 1~4 項研習後，請填寫表單由資訊組登錄至校務系統。
+        完成以上研習後，請填寫表單由資訊組登錄至校務系統。
       </div>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSe9rh2PveodQ1ihHCoLswwXroqT_6dHw__m96o1hk8ozivHvQ/viewform" target="_blank" class="btn btn-green">
         填寫回報表單 <i class="fa-solid fa-paper-plane"></i>
       </a>
-    </div>
-  </section>
-
-  <!-- 區塊三：新北數位學習影音網 -->
-  <section id="estudy-courses" class="card">
-    <div class="card-title-group">
-      <div class="card-title-icon">
-        <i class="fa-solid fa-circle-play"></i>
-      </div>
-      <div class="card-title">新北數位學習影音網</div>
-    </div>
-
-    <p style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6;">
-      請先登入 <a href="https://pts.ntpc.edu.tw" target="_blank" style="color: var(--accent-green); text-decoration: underline; text-underline-offset: 3px; font-weight: 500;">新北市親師生平台</a> ，再按下方連結即可報名上課。
-    </p>
-    <div class="course-list">
-      <a href="https://estudy.ntpc.edu.tw/Page/Course/CourseDetail.aspx?CourseID=0000000407" target="_blank" class="course-item">
-        <div class="course-left">
-          <span class="course-badge">5</span>
-          <span class="course-name">[新北必修] 邁向 2030 的未來教室：新北智慧學習發展</span>
-        </div>
-        <i class="fa-solid fa-chevron-right course-arrow"></i>
-      </a>
-    </div>
-
-    <div class="info-box info-box-warm">
-      <div class="info-text" style="color: #8c5d4b;">
-        <strong><i class="fa-solid fa-circle-check" style="margin-right: 6px; color: var(--accent-warm);"></i>系統自動匯入說明</strong><br>
-        完成此項研習後，時數將由系統<strong>自動匯入</strong>校務行政系統，不需額外填寫回報表單。
-      </div>
     </div>
   </section>
 
